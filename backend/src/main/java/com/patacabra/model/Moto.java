@@ -1,4 +1,4 @@
-package com.patacabra.modelo;
+package com.patacabra.model;
 
 import jakarta.persistence.*;
 
@@ -186,7 +186,7 @@ public class Moto {
 
     @Override
     public String toString() {
-        return "Moto{id=" + id + ", bastidor='" + bastidor + "', marca='" + marca + "', modelo='" + modelo
+        return "Moto{id=" + id + ", bastidor='" + bastidor + "', marca='" + marca + "', model='" + modelo
                 + "', cilindrada=" + cilindrada + ", tipo=" + tipo + ", color='" + color + "', anio=" + anio
                 + ", km=" + km + ", estado=" + estado + ", precio=" + precio + ", disponible=" + disponible + "}";
     }

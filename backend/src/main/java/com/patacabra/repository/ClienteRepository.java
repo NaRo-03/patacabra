@@ -1,6 +1,6 @@
-package com.patacabra.data;
+package com.patacabra.repository;
 
-import com.patacabra.modelo.Cliente;
+import com.patacabra.model.Cliente;
 import org.springframework.data.repository.CrudRepository;
 
 public interface ClienteRepository extends CrudRepository<Cliente, Integer> {
