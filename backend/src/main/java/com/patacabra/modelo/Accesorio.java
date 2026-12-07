@@ -1,4 +1,4 @@
-package com.patacabra.patacabra.modelo;
+package com.patacabra.modelo;
 
 import jakarta.persistence.*;
 
