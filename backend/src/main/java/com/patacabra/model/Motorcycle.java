@@ -3,18 +3,18 @@ package com.patacabra.model;
 import jakarta.persistence.*;
 
 /*
-  Unidad de moto en el concesionario (tabla TMotos).
+  A motorcycle unit in the dealership.
  */
 @Entity
 @Table(name = "TMotos")
 public class Motorcycle {
 
-    public enum TipoMoto {
-        NAKED, TRAIL, SCOOTER, DEPORTIVA, CUSTOM, OTRO
+    public enum MotorcycleType {
+        NAKED, TRAIL, SCOOTER, SPORT, CUSTOM, OTHER
     }
 
-    public enum Estado {
-        NUEVA, SEGUNDA_MANO
+    public enum Condition {
+        NEW, USED
     }
 
     @Id
@@ -23,61 +23,62 @@ public class Motorcycle {
     private int id;
 
     @Column(name = "Bastidor", nullable = false, unique = true, length = 17)
-    private String bastidor;
+    private String vin;
 
     @Column(name = "Marca", nullable = false, length = 50)
-    private String marca;
+    private String brand;
 
     @Column(name = "Modelo", nullable = false, length = 50)
-    private String modelo;
+    private String model;
 
     @Column(name = "Cilindrada")
-    private int cilindrada;
+    private int displacement;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "Tipo", length = 20)
-    private TipoMoto tipo;
+    private MotorcycleType type;
 
     @Column(name = "Color", length = 30)
     private String color;
 
     @Column(name = "Anio")
-    private int anio;
+    private int manufactureYear;
 
     @Column(name = "Km")
-    private int km;
+    private int mileage;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "Estado", nullable = false, length = 15)
-    private Estado estado;
+    private Condition condition;
 
     @Column(name = "Precio", nullable = false)
-    private double precio;
+    private double price;
 
     @Column(name = "Disponible", nullable = false)
-    private boolean disponible;
+    private boolean available;
 
-    // 1:1 con Sale. La clave ajena idMoto está en TVentas, por eso aquí va mappedBy.
-    @OneToOne(mappedBy = "moto")
-    private Sale venta; // null si la moto sigue en stock
+    // 1:1 with Sale. The foreign key lives in the sales table, so this side uses mappedBy.
+    @OneToOne(mappedBy = "motorcycle")
+    private Sale sale; // null while the motorcycle is still in stock
 
     public Motorcycle() {
-        this.disponible = true;
+        this.available = true;
     }
 
-    public Motorcycle(String bastidor, String marca, String modelo, int cilindrada, TipoMoto tipo,
-                      String color, int anio, int km, Estado estado, double precio, boolean disponible) {
-        this.bastidor = bastidor;
-        this.marca = marca;
-        this.modelo = modelo;
-        this.cilindrada = cilindrada;
-        this.tipo = tipo;
+    public Motorcycle(String vin, String brand, String model, int displacement, MotorcycleType type,
+                      String color, int manufactureYear, int mileage, Condition condition, double price,
+                      boolean available) {
+        this.vin = vin;
+        this.brand = brand;
+        this.model = model;
+        this.displacement = displacement;
+        this.type = type;
         this.color = color;
-        this.anio = anio;
-        this.km = km;
-        this.estado = estado;
-        this.precio = precio;
-        this.disponible = disponible;
+        this.manufactureYear = manufactureYear;
+        this.mileage = mileage;
+        this.condition = condition;
+        this.price = price;
+        this.available = available;
     }
 
     public int getId() {
@@ -88,44 +89,44 @@ public class Motorcycle {
         this.id = id;
     }
 
-    public String getBastidor() {
-        return bastidor;
+    public String getVin() {
+        return vin;
     }
 
-    public void setBastidor(String bastidor) {
-        this.bastidor = bastidor;
+    public void setVin(String vin) {
+        this.vin = vin;
     }
 
-    public String getMarca() {
-        return marca;
+    public String getBrand() {
+        return brand;
     }
 
-    public void setMarca(String marca) {
-        this.marca = marca;
+    public void setBrand(String brand) {
+        this.brand = brand;
     }
 
-    public String getModelo() {
-        return modelo;
+    public String getModel() {
+        return model;
     }
 
-    public void setModelo(String modelo) {
-        this.modelo = modelo;
+    public void setModel(String model) {
+        this.model = model;
     }
 
-    public int getCilindrada() {
-        return cilindrada;
+    public int getDisplacement() {
+        return displacement;
     }
 
-    public void setCilindrada(int cilindrada) {
-        this.cilindrada = cilindrada;
+    public void setDisplacement(int displacement) {
+        this.displacement = displacement;
     }
 
-    public TipoMoto getTipo() {
-        return tipo;
+    public MotorcycleType getType() {
+        return type;
     }
 
-    public void setTipo(TipoMoto tipo) {
-        this.tipo = tipo;
+    public void setType(MotorcycleType type) {
+        this.type = type;
     }
 
     public String getColor() {
@@ -136,58 +137,59 @@ public class Motorcycle {
         this.color = color;
     }
 
-    public int getAnio() {
-        return anio;
+    public int getManufactureYear() {
+        return manufactureYear;
     }
 
-    public void setAnio(int anio) {
-        this.anio = anio;
+    public void setManufactureYear(int manufactureYear) {
+        this.manufactureYear = manufactureYear;
     }
 
-    public int getKm() {
-        return km;
+    public int getMileage() {
+        return mileage;
     }
 
-    public void setKm(int km) {
-        this.km = km;
+    public void setMileage(int mileage) {
+        this.mileage = mileage;
     }
 
-    public Estado getEstado() {
-        return estado;
+    public Condition getCondition() {
+        return condition;
     }
 
-    public void setEstado(Estado estado) {
-        this.estado = estado;
+    public void setCondition(Condition condition) {
+        this.condition = condition;
     }
 
-    public double getPrecio() {
-        return precio;
+    public double getPrice() {
+        return price;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void setPrice(double price) {
+        this.price = price;
     }
 
-    public boolean isDisponible() {
-        return disponible;
+    public boolean isAvailable() {
+        return available;
     }
 
-    public void setDisponible(boolean disponible) {
-        this.disponible = disponible;
+    public void setAvailable(boolean available) {
+        this.available = available;
     }
 
-    public Sale getVenta() {
-        return venta;
+    public Sale getSale() {
+        return sale;
     }
 
-    public void setVenta(Sale venta) {
-        this.venta = venta;
+    public void setSale(Sale sale) {
+        this.sale = sale;
     }
 
     @Override
     public String toString() {
-        return "Motorcycle{id=" + id + ", bastidor='" + bastidor + "', marca='" + marca + "', model='" + modelo
-                + "', cilindrada=" + cilindrada + ", tipo=" + tipo + ", color='" + color + "', anio=" + anio
-                + ", km=" + km + ", estado=" + estado + ", precio=" + precio + ", disponible=" + disponible + "}";
+        return "Motorcycle{id=" + id + ", vin='" + vin + "', brand='" + brand + "', model='" + model
+                + "', displacement=" + displacement + ", type=" + type + ", color='" + color
+                + "', manufactureYear=" + manufactureYear + ", mileage=" + mileage + ", condition=" + condition
+                + ", price=" + price + ", available=" + available + "}";
     }
 }

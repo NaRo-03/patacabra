@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
-  Accessory a la venta: casco, guantes, maletas... (tabla TAccesorios).
+  An accessory for sale: helmets, gloves, luggage...
  */
 @Entity
 @Table(name = "TAccesorios")
@@ -18,37 +18,37 @@ public class Accessory {
     private int id;
 
     @Column(name = "Nombre", nullable = false, length = 100)
-    private String nombre;
+    private String name;
 
     @Column(name = "Categoria", length = 50)
-    private String categoria;
+    private String category;
 
     @Column(name = "Precio", nullable = false)
-    private double precio;
+    private double price;
 
     @Column(name = "Stock", nullable = false)
     private int stock;
 
-    // 1:N con SaleLine. La clave ajena idAccesorio está en TLineasVenta.
-    @OneToMany(mappedBy = "accesorio")
-    private List<SaleLine> lineas = new ArrayList<>();
+    // 1:N with SaleLine. The foreign key lives in the sale lines table.
+    @OneToMany(mappedBy = "accessory")
+    private List<SaleLine> lines = new ArrayList<>();
 
     public Accessory() {
     }
 
-    public Accessory(String nombre, String categoria, double precio, int stock) {
-        this.nombre = nombre;
-        this.categoria = categoria;
-        this.precio = precio;
+    public Accessory(String name, String category, double price, int stock) {
+        this.name = name;
+        this.category = category;
+        this.price = price;
         this.stock = stock;
     }
 
     /*
-      Añade una línea de venta de este accesorio y enlaza la línea con él.
+      Adds a sale line for this accessory and links the line back to it.
      */
-    public void addLinea(SaleLine linea) {
-        lineas.add(linea);
-        linea.setAccesorio(this);
+    public void addLine(SaleLine line) {
+        lines.add(line);
+        line.setAccessory(this);
     }
 
     public int getId() {
@@ -59,28 +59,28 @@ public class Accessory {
         this.id = id;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getName() {
+        return name;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setName(String name) {
+        this.name = name;
     }
 
-    public String getCategoria() {
-        return categoria;
+    public String getCategory() {
+        return category;
     }
 
-    public void setCategoria(String categoria) {
-        this.categoria = categoria;
+    public void setCategory(String category) {
+        this.category = category;
     }
 
-    public double getPrecio() {
-        return precio;
+    public double getPrice() {
+        return price;
     }
 
-    public void setPrecio(double precio) {
-        this.precio = precio;
+    public void setPrice(double price) {
+        this.price = price;
     }
 
     public int getStock() {
@@ -91,17 +91,17 @@ public class Accessory {
         this.stock = stock;
     }
 
-    public List<SaleLine> getLineas() {
-        return lineas;
+    public List<SaleLine> getLines() {
+        return lines;
     }
 
-    public void setLineas(List<SaleLine> lineas) {
-        this.lineas = lineas;
+    public void setLines(List<SaleLine> lines) {
+        this.lines = lines;
     }
 
     @Override
     public String toString() {
-        return "Accessory{id=" + id + ", nombre='" + nombre + "', categoria='" + categoria
-                + "', precio=" + precio + ", stock=" + stock + "}";
+        return "Accessory{id=" + id + ", name='" + name + "', category='" + category
+                + "', price=" + price + ", stock=" + stock + "}";
     }
 }

@@ -7,15 +7,14 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
-  Sale de una moto a un cliente (tabla TVentas).
-  Las claves ajenas idCliente e idMoto se representan como objetos.
+  The sale of one motorcycle to a customer, with optional accessories.
  */
 @Entity
 @Table(name = "TVentas")
 public class Sale {
 
-    public enum FormaPago {
-        CONTADO, FINANCIACION, TARJETA
+    public enum PaymentMethod {
+        CASH, FINANCING, CARD
     }
 
     @Id
@@ -24,64 +23,65 @@ public class Sale {
     private int id;
 
     @Column(name = "Fecha", nullable = false)
-    private LocalDate fecha;
+    private LocalDate saleDate;
 
     @Column(name = "PrecioFinal", nullable = false)
-    private double precioFinal;
+    private double finalPrice;
 
     @Enumerated(EnumType.STRING)
     @Column(name = "FormaPago", nullable = false, length = 15)
-    private FormaPago formaPago;
+    private PaymentMethod paymentMethod;
 
-    // N:1 con Customer -> columna idCliente (NOT NULL)
+    // N:1 with Customer (NOT NULL)
     @ManyToOne(optional = false)
     @JoinColumn(name = "idCliente", nullable = false)
-    private Customer cliente;
+    private Customer customer;
 
-    // 1:1 con Motorcycle -> columna idMoto (NOT NULL y UNIQUE: una moto solo se vende una vez)
+    // 1:1 with Motorcycle (NOT NULL and UNIQUE: a motorcycle can only be sold once)
     @OneToOne(optional = false)
     @JoinColumn(name = "idMoto", nullable = false, unique = true)
-    private Motorcycle moto;
+    private Motorcycle motorcycle;
 
-    // 1:N con SaleLine. Las líneas se guardan y se borran junto con la venta.
-    @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<SaleLine> lineas = new ArrayList<>();
+    // 1:N with SaleLine. Lines are saved and deleted together with the sale.
+    @OneToMany(mappedBy = "sale", cascade = CascadeType.ALL, orphanRemoval = true)
+    private List<SaleLine> lines = new ArrayList<>();
 
     public Sale() {
     }
 
-    public Sale(LocalDate fecha, double precioFinal, FormaPago formaPago, Customer cliente, Motorcycle moto) {
-        this.fecha = fecha;
-        this.precioFinal = precioFinal;
-        this.formaPago = formaPago;
-        this.cliente = cliente;
-        this.moto = moto;
+    public Sale(LocalDate saleDate, double finalPrice, PaymentMethod paymentMethod, Customer customer,
+                Motorcycle motorcycle) {
+        this.saleDate = saleDate;
+        this.finalPrice = finalPrice;
+        this.paymentMethod = paymentMethod;
+        this.customer = customer;
+        this.motorcycle = motorcycle;
     }
 
     /*
-      Añade una línea (accesorio) a la venta y enlaza la línea con la venta.
+      Adds a line (accessory) to the sale and links the line back to the sale.
      */
-    public void addLinea(SaleLine linea) {
-        lineas.add(linea);
-        linea.setVenta(this);
+    public void addLine(SaleLine line) {
+        lines.add(line);
+        line.setSale(this);
     }
 
     /*
-      Suma de los importes de los accesorios.
+      Sum of the accessory lines.
      */
-    public double getTotalAccesorios() {
+    public double getAccessoriesTotal() {
         double total = 0;
-        for (SaleLine l : lineas) {
-            total += l.getSubtotal();
+        for (SaleLine line : lines) {
+            total += line.getSubtotal();
         }
         return total;
     }
 
     /*
-      Total de la venta: precio de la moto + accesorios.
+      Sale total: motorcycle final price + accessories.
      */
     public double getTotal() {
-        return precioFinal + getTotalAccesorios();
+        return finalPrice + getAccessoriesTotal();
     }
 
     public int getId() {
@@ -92,59 +92,59 @@ public class Sale {
         this.id = id;
     }
 
-    public LocalDate getFecha() {
-        return fecha;
+    public LocalDate getSaleDate() {
+        return saleDate;
     }
 
-    public void setFecha(LocalDate fecha) {
-        this.fecha = fecha;
+    public void setSaleDate(LocalDate saleDate) {
+        this.saleDate = saleDate;
     }
 
-    public double getPrecioFinal() {
-        return precioFinal;
+    public double getFinalPrice() {
+        return finalPrice;
     }
 
-    public void setPrecioFinal(double precioFinal) {
-        this.precioFinal = precioFinal;
+    public void setFinalPrice(double finalPrice) {
+        this.finalPrice = finalPrice;
     }
 
-    public FormaPago getFormaPago() {
-        return formaPago;
+    public PaymentMethod getPaymentMethod() {
+        return paymentMethod;
     }
 
-    public void setFormaPago(FormaPago formaPago) {
-        this.formaPago = formaPago;
+    public void setPaymentMethod(PaymentMethod paymentMethod) {
+        this.paymentMethod = paymentMethod;
     }
 
-    public Customer getCliente() {
-        return cliente;
+    public Customer getCustomer() {
+        return customer;
     }
 
-    public void setCliente(Customer cliente) {
-        this.cliente = cliente;
+    public void setCustomer(Customer customer) {
+        this.customer = customer;
     }
 
-    public Motorcycle getMoto() {
-        return moto;
+    public Motorcycle getMotorcycle() {
+        return motorcycle;
     }
 
-    public void setMoto(Motorcycle moto) {
-        this.moto = moto;
+    public void setMotorcycle(Motorcycle motorcycle) {
+        this.motorcycle = motorcycle;
     }
 
-    public List<SaleLine> getLineas() {
-        return lineas;
+    public List<SaleLine> getLines() {
+        return lines;
     }
 
-    public void setLineas(List<SaleLine> lineas) {
-        this.lineas = lineas;
+    public void setLines(List<SaleLine> lines) {
+        this.lines = lines;
     }
 
     @Override
     public String toString() {
-        return "Sale{id=" + id + ", fecha=" + fecha
-                + ", cliente=" + (cliente != null ? cliente.getNombre() + " " + cliente.getApellidos() : "null")
-                + ", moto=" + (moto != null ? moto.getBastidor() : "null")
-                + ", precioFinal=" + precioFinal + ", formaPago=" + formaPago + "}";
+        return "Sale{id=" + id + ", saleDate=" + saleDate
+                + ", customer=" + (customer != null ? customer.getFirstName() + " " + customer.getLastName() : "null")
+                + ", motorcycle=" + (motorcycle != null ? motorcycle.getVin() : "null")
+                + ", finalPrice=" + finalPrice + ", paymentMethod=" + paymentMethod + "}";
     }
 }

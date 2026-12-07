@@ -6,7 +6,7 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
-  Customer del concesionario (tabla TClientes).
+  A customer of the dealership.
  */
 @Entity
 @Table(name = "TClientes")
@@ -21,43 +21,43 @@ public class Customer {
     private String dni;
 
     @Column(name = "Nombre", nullable = false, length = 50)
-    private String nombre;
+    private String firstName;
 
     @Column(name = "Apellidos", length = 100)
-    private String apellidos;
+    private String lastName;
 
     @Column(name = "Email", length = 100)
     private String email;
 
     @Column(name = "Telefono", length = 15)
-    private String telefono;
+    private String phone;
 
     @Column(name = "Direccion", length = 150)
-    private String direccion;
+    private String address;
 
-    // 1:N con Sale. La clave ajena idCliente está en TVentas.
-    @OneToMany(mappedBy = "cliente")
-    private List<Sale> compras = new ArrayList<>();
+    // 1:N with Sale. The foreign key lives in the sales table.
+    @OneToMany(mappedBy = "customer")
+    private List<Sale> purchases = new ArrayList<>();
 
     public Customer() {
     }
 
-    public Customer(String dni, String nombre, String apellidos,
-                    String email, String telefono, String direccion) {
+    public Customer(String dni, String firstName, String lastName,
+                    String email, String phone, String address) {
         this.dni = dni;
-        this.nombre = nombre;
-        this.apellidos = apellidos;
+        this.firstName = firstName;
+        this.lastName = lastName;
         this.email = email;
-        this.telefono = telefono;
-        this.direccion = direccion;
+        this.phone = phone;
+        this.address = address;
     }
 
     /*
-      Añade una compra al cliente y enlaza la venta con el cliente.
+      Adds a purchase to the customer and links the sale back to the customer.
      */
-    public void addCompra(Sale venta) {
-        compras.add(venta);
-        venta.setCliente(this);
+    public void addPurchase(Sale sale) {
+        purchases.add(sale);
+        sale.setCustomer(this);
     }
 
     public int getId() {
@@ -76,20 +76,20 @@ public class Customer {
         this.dni = dni;
     }
 
-    public String getNombre() {
-        return nombre;
+    public String getFirstName() {
+        return firstName;
     }
 
-    public void setNombre(String nombre) {
-        this.nombre = nombre;
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
     }
 
-    public String getApellidos() {
-        return apellidos;
+    public String getLastName() {
+        return lastName;
     }
 
-    public void setApellidos(String apellidos) {
-        this.apellidos = apellidos;
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
     }
 
     public String getEmail() {
@@ -100,33 +100,33 @@ public class Customer {
         this.email = email;
     }
 
-    public String getTelefono() {
-        return telefono;
+    public String getPhone() {
+        return phone;
     }
 
-    public void setTelefono(String telefono) {
-        this.telefono = telefono;
+    public void setPhone(String phone) {
+        this.phone = phone;
     }
 
-    public String getDireccion() {
-        return direccion;
+    public String getAddress() {
+        return address;
     }
 
-    public void setDireccion(String direccion) {
-        this.direccion = direccion;
+    public void setAddress(String address) {
+        this.address = address;
     }
 
-    public List<Sale> getCompras() {
-        return compras;
+    public List<Sale> getPurchases() {
+        return purchases;
     }
 
-    public void setCompras(List<Sale> compras) {
-        this.compras = compras;
+    public void setPurchases(List<Sale> purchases) {
+        this.purchases = purchases;
     }
 
     @Override
     public String toString() {
-        return "Customer{id=" + id + ", dni='" + dni + "', nombre='" + nombre + "', apellidos='" + apellidos
-                + "', email='" + email + "', telefono='" + telefono + "', direccion='" + direccion + "'}";
+        return "Customer{id=" + id + ", dni='" + dni + "', firstName='" + firstName + "', lastName='" + lastName
+                + "', email='" + email + "', phone='" + phone + "', address='" + address + "'}";
     }
 }

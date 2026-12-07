@@ -3,8 +3,8 @@ package com.patacabra.model;
 import jakarta.persistence.*;
 
 /*
-  Línea de venta: un accesorio incluido en una venta (tabla TLineasVenta).
-  Resuelve la relación N:M entre Sale y Accessory.
+  A sale line: one accessory included in a sale.
+  Resolves the N:M relationship between Sale and Accessory.
  */
 @Entity
 @Table(name = "TLineasVenta")
@@ -16,35 +16,35 @@ public class SaleLine {
     private int id;
 
     @Column(name = "Cantidad", nullable = false)
-    private int cantidad;
+    private int quantity;
 
     @Column(name = "PrecioUnitario", nullable = false)
-    private double precioUnitario;
+    private double unitPrice;
 
-    // N:1 con Sale -> columna idVenta (NOT NULL)
+    // N:1 with Sale (NOT NULL)
     @ManyToOne(optional = false)
     @JoinColumn(name = "idVenta", nullable = false)
-    private Sale venta;
+    private Sale sale;
 
-    // N:1 con Accessory -> columna idAccesorio (NOT NULL)
+    // N:1 with Accessory (NOT NULL)
     @ManyToOne(optional = false)
     @JoinColumn(name = "idAccesorio", nullable = false)
-    private Accessory accesorio;
+    private Accessory accessory;
 
     public SaleLine() {
     }
 
-    public SaleLine(int cantidad, double precioUnitario, Accessory accesorio) {
-        this.cantidad = cantidad;
-        this.precioUnitario = precioUnitario;
-        this.accesorio = accesorio;
+    public SaleLine(int quantity, double unitPrice, Accessory accessory) {
+        this.quantity = quantity;
+        this.unitPrice = unitPrice;
+        this.accessory = accessory;
     }
 
     /*
-      Importe de la línea: cantidad x precio unitario.
+      Line amount: quantity x unit price.
      */
     public double getSubtotal() {
-        return cantidad * precioUnitario;
+        return quantity * unitPrice;
     }
 
     public int getId() {
@@ -55,41 +55,41 @@ public class SaleLine {
         this.id = id;
     }
 
-    public int getCantidad() {
-        return cantidad;
+    public int getQuantity() {
+        return quantity;
     }
 
-    public void setCantidad(int cantidad) {
-        this.cantidad = cantidad;
+    public void setQuantity(int quantity) {
+        this.quantity = quantity;
     }
 
-    public double getPrecioUnitario() {
-        return precioUnitario;
+    public double getUnitPrice() {
+        return unitPrice;
     }
 
-    public void setPrecioUnitario(double precioUnitario) {
-        this.precioUnitario = precioUnitario;
+    public void setUnitPrice(double unitPrice) {
+        this.unitPrice = unitPrice;
     }
 
-    public Sale getVenta() {
-        return venta;
+    public Sale getSale() {
+        return sale;
     }
 
-    public void setVenta(Sale venta) {
-        this.venta = venta;
+    public void setSale(Sale sale) {
+        this.sale = sale;
     }
 
-    public Accessory getAccesorio() {
-        return accesorio;
+    public Accessory getAccessory() {
+        return accessory;
     }
 
-    public void setAccesorio(Accessory accesorio) {
-        this.accesorio = accesorio;
+    public void setAccessory(Accessory accessory) {
+        this.accessory = accessory;
     }
 
     @Override
     public String toString() {
-        return "SaleLine{id=" + id + ", accesorio=" + (accesorio != null ? accesorio.getNombre() : "null")
-                + ", cantidad=" + cantidad + ", precioUnitario=" + precioUnitario + "}";
+        return "SaleLine{id=" + id + ", accessory=" + (accessory != null ? accessory.getName() : "null")
+                + ", quantity=" + quantity + ", unitPrice=" + unitPrice + "}";
     }
 }
