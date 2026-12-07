@@ -9,24 +9,23 @@ import java.util.List;
   An accessory for sale: helmets, gloves, luggage...
  */
 @Entity
-@Table(name = "TAccesorios")
+@Table(name = "accessories")
 public class Accessory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private int id;
 
-    @Column(name = "Nombre", nullable = false, length = 100)
+    @Column(nullable = false, length = 100)
     private String name;
 
-    @Column(name = "Categoria", length = 50)
+    @Column(length = 50)
     private String category;
 
-    @Column(name = "Precio", nullable = false)
+    @Column(nullable = false)
     private double price;
 
-    @Column(name = "Stock", nullable = false)
+    @Column(nullable = false)
     private int stock;
 
     // 1:N with SaleLine. The foreign key lives in the sale lines table.

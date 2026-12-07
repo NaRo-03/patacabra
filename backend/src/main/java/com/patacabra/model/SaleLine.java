@@ -7,28 +7,27 @@ import jakarta.persistence.*;
   Resolves the N:M relationship between Sale and Accessory.
  */
 @Entity
-@Table(name = "TLineasVenta")
+@Table(name = "sale_lines")
 public class SaleLine {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private int id;
 
-    @Column(name = "Cantidad", nullable = false)
+    @Column(nullable = false)
     private int quantity;
 
-    @Column(name = "PrecioUnitario", nullable = false)
+    @Column(nullable = false)
     private double unitPrice;
 
     // N:1 with Sale (NOT NULL)
     @ManyToOne(optional = false)
-    @JoinColumn(name = "idVenta", nullable = false)
+    @JoinColumn(name = "sale_id", nullable = false)
     private Sale sale;
 
     // N:1 with Accessory (NOT NULL)
     @ManyToOne(optional = false)
-    @JoinColumn(name = "idAccesorio", nullable = false)
+    @JoinColumn(name = "accessory_id", nullable = false)
     private Accessory accessory;
 
     public SaleLine() {

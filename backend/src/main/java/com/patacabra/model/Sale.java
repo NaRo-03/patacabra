@@ -10,7 +10,7 @@ import java.util.List;
   The sale of one motorcycle to a customer, with optional accessories.
  */
 @Entity
-@Table(name = "TVentas")
+@Table(name = "sales")
 public class Sale {
 
     public enum PaymentMethod {
@@ -19,27 +19,26 @@ public class Sale {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private int id;
 
-    @Column(name = "Fecha", nullable = false)
+    @Column(nullable = false)
     private LocalDate saleDate;
 
-    @Column(name = "PrecioFinal", nullable = false)
+    @Column(nullable = false)
     private double finalPrice;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "FormaPago", nullable = false, length = 15)
+    @Column(nullable = false, length = 15)
     private PaymentMethod paymentMethod;
 
     // N:1 with Customer (NOT NULL)
     @ManyToOne(optional = false)
-    @JoinColumn(name = "idCliente", nullable = false)
+    @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
     // 1:1 with Motorcycle (NOT NULL and UNIQUE: a motorcycle can only be sold once)
     @OneToOne(optional = false)
-    @JoinColumn(name = "idMoto", nullable = false, unique = true)
+    @JoinColumn(name = "motorcycle_id", nullable = false, unique = true)
     private Motorcycle motorcycle;
 
     // 1:N with SaleLine. Lines are saved and deleted together with the sale.

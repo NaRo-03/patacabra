@@ -9,30 +9,29 @@ import java.util.List;
   A customer of the dealership.
  */
 @Entity
-@Table(name = "TClientes")
+@Table(name = "customers")
 public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private int id;
 
-    @Column(name = "Dni", nullable = false, unique = true, length = 9)
+    @Column(nullable = false, unique = true, length = 9)
     private String dni;
 
-    @Column(name = "Nombre", nullable = false, length = 50)
+    @Column(nullable = false, length = 50)
     private String firstName;
 
-    @Column(name = "Apellidos", length = 100)
+    @Column(length = 100)
     private String lastName;
 
-    @Column(name = "Email", length = 100)
+    @Column(length = 100)
     private String email;
 
-    @Column(name = "Telefono", length = 15)
+    @Column(length = 15)
     private String phone;
 
-    @Column(name = "Direccion", length = 150)
+    @Column(length = 150)
     private String address;
 
     // 1:N with Sale. The foreign key lives in the sales table.

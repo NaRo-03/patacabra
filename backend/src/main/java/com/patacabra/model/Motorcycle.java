@@ -6,7 +6,7 @@ import jakarta.persistence.*;
   A motorcycle unit in the dealership.
  */
 @Entity
-@Table(name = "TMotos")
+@Table(name = "motorcycles")
 public class Motorcycle {
 
     public enum MotorcycleType {
@@ -19,42 +19,38 @@ public class Motorcycle {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    @Column(name = "id")
     private int id;
 
-    @Column(name = "Bastidor", nullable = false, unique = true, length = 17)
+    @Column(nullable = false, unique = true, length = 17)
     private String vin;
 
-    @Column(name = "Marca", nullable = false, length = 50)
+    @Column(nullable = false, length = 50)
     private String brand;
 
-    @Column(name = "Modelo", nullable = false, length = 50)
+    @Column(nullable = false, length = 50)
     private String model;
 
-    @Column(name = "Cilindrada")
     private int displacement;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "Tipo", length = 20)
+    @Column(length = 20)
     private MotorcycleType type;
 
-    @Column(name = "Color", length = 30)
+    @Column(length = 30)
     private String color;
 
-    @Column(name = "Anio")
     private int manufactureYear;
 
-    @Column(name = "Km")
     private int mileage;
 
     @Enumerated(EnumType.STRING)
-    @Column(name = "Estado", nullable = false, length = 15)
+    @Column(nullable = false, length = 15)
     private Condition condition;
 
-    @Column(name = "Precio", nullable = false)
+    @Column(nullable = false)
     private double price;
 
-    @Column(name = "Disponible", nullable = false)
+    @Column(nullable = false)
     private boolean available;
 
     // 1:1 with Sale. The foreign key lives in the sales table, so this side uses mappedBy.
