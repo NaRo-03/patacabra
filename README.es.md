@@ -1,0 +1,93 @@
+# Patacabra
+
+Sistema de gestión para un concesionario y taller de motos.
+
+![Java](https://img.shields.io/badge/Java-25-orange)
+![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
+![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-blue)
+![License](https://img.shields.io/badge/license-MIT-lightgrey)
+
+[English version](README.md)
+
+## Sobre el proyecto
+
+Patacabra es un sistema de gestión para un concesionario de motos con taller de reparación propio.
+Está pensado para cubrir el día a día del negocio: el catálogo y el stock de motos, la ficha de
+clientes, las ventas con accesorios y las órdenes de reparación.
+
+El proyecto nació como un trabajo de Acceso a Datos durante el segundo curso de DAM. Ahora lo estoy
+ampliando hasta convertirlo en una aplicación completa y funcional, siguiendo las prácticas de un
+equipo de desarrollo real: issues, pull requests, revisión de código, tests automatizados y versiones
+publicadas.
+
+## Funcionalidades
+
+### Disponibles
+
+- Modelo de datos del concesionario: motos, clientes, ventas, accesorios y líneas de venta
+- Persistencia con Spring Data JPA sobre PostgreSQL
+- Base de datos local con Docker Compose, configurada mediante variables de entorno
+- Tests independientes de la base de datos local (H2 en memoria)
+
+### Previstas
+
+- Catálogo de motos con filtros por marca, tipo y precio
+- Ventas con accesorios, actualización automática del stock y precios guardados en el momento de la venta para la facturación
+- Órdenes de reparación con su flujo completo: recibida, en reparación, esperando pieza, terminada y entregada
+- Comprobación del stock de recambios antes de poder cerrar una reparación
+- Historial del cliente: compras y reparaciones en un mismo lugar
+- Informes: accesorios más vendidos y facturación mensual
+- Roles de usuario para recepción, mecánicos y administración
+- Panel web desarrollado con Angular
+
+## Tecnologías
+
+| Capa | Tecnología |
+| --- | --- |
+| Backend | Java 25, Spring Boot 4.1, Spring Data JPA (Hibernate) |
+| Base de datos | PostgreSQL 18 (Docker), H2 para los tests |
+| Compilación | Maven (wrapper incluido) |
+| Frontend | Angular (previsto) |
+
+## Puesta en marcha
+
+### Requisitos
+
+- JDK 25
+- Docker Desktop
+- Git
+
+### Ejecutar en local
+
+```bash
+git clone https://github.com/NaRo-03/patacabra.git
+cd patacabra
+cp .env.example .env        # después, define POSTGRES_PASSWORD
+docker compose up -d        # arranca PostgreSQL
+cd backend
+./mvnw spring-boot:run
+```
+
+### Ejecutar los tests
+
+```bash
+cd backend
+./mvnw test
+```
+
+Los tests usan una base de datos H2 en memoria, así que no hace falta Docker para ejecutarlos.
+
+## Estructura del proyecto
+
+```
+patacabra/
+├── backend/             Aplicación Spring Boot
+├── docker-compose.yml   PostgreSQL en local
+└── .env.example         Plantilla de variables de entorno
+```
+
+## Hoja de ruta
+
+- [x] **v0.1** Configuración del proyecto: flujo de trabajo con Git, PostgreSQL con Docker
+- [ ] **v0.2** Modelo de datos: refactorización, migraciones con Flyway, CI
+- [ ] **v0.3** API
