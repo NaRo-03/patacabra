@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
-  Accesorio a la venta: casco, guantes, maletas... (tabla TAccesorios).
+  Accessory a la venta: casco, guantes, maletas... (tabla TAccesorios).
  */
 @Entity
 @Table(name = "TAccesorios")
-public class Accesorio {
+public class Accessory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -29,14 +29,14 @@ public class Accesorio {
     @Column(name = "Stock", nullable = false)
     private int stock;
 
-    // 1:N con LineaVenta. La clave ajena idAccesorio está en TLineasVenta.
+    // 1:N con SaleLine. La clave ajena idAccesorio está en TLineasVenta.
     @OneToMany(mappedBy = "accesorio")
-    private List<LineaVenta> lineas = new ArrayList<>();
+    private List<SaleLine> lineas = new ArrayList<>();
 
-    public Accesorio() {
+    public Accessory() {
     }
 
-    public Accesorio(String nombre, String categoria, double precio, int stock) {
+    public Accessory(String nombre, String categoria, double precio, int stock) {
         this.nombre = nombre;
         this.categoria = categoria;
         this.precio = precio;
@@ -46,7 +46,7 @@ public class Accesorio {
     /*
       Añade una línea de venta de este accesorio y enlaza la línea con él.
      */
-    public void addLinea(LineaVenta linea) {
+    public void addLinea(SaleLine linea) {
         lineas.add(linea);
         linea.setAccesorio(this);
     }
@@ -91,17 +91,17 @@ public class Accesorio {
         this.stock = stock;
     }
 
-    public List<LineaVenta> getLineas() {
+    public List<SaleLine> getLineas() {
         return lineas;
     }
 
-    public void setLineas(List<LineaVenta> lineas) {
+    public void setLineas(List<SaleLine> lineas) {
         this.lineas = lineas;
     }
 
     @Override
     public String toString() {
-        return "Accesorio{id=" + id + ", nombre='" + nombre + "', categoria='" + categoria
+        return "Accessory{id=" + id + ", nombre='" + nombre + "', categoria='" + categoria
                 + "', precio=" + precio + ", stock=" + stock + "}";
     }
 }

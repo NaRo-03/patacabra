@@ -7,12 +7,12 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
-  Venta de una moto a un cliente (tabla TVentas).
+  Sale de una moto a un cliente (tabla TVentas).
   Las claves ajenas idCliente e idMoto se representan como objetos.
  */
 @Entity
 @Table(name = "TVentas")
-public class Venta {
+public class Sale {
 
     public enum FormaPago {
         CONTADO, FINANCIACION, TARJETA
@@ -33,24 +33,24 @@ public class Venta {
     @Column(name = "FormaPago", nullable = false, length = 15)
     private FormaPago formaPago;
 
-    // N:1 con Cliente -> columna idCliente (NOT NULL)
+    // N:1 con Customer -> columna idCliente (NOT NULL)
     @ManyToOne(optional = false)
     @JoinColumn(name = "idCliente", nullable = false)
-    private Cliente cliente;
+    private Customer cliente;
 
-    // 1:1 con Moto -> columna idMoto (NOT NULL y UNIQUE: una moto solo se vende una vez)
+    // 1:1 con Motorcycle -> columna idMoto (NOT NULL y UNIQUE: una moto solo se vende una vez)
     @OneToOne(optional = false)
     @JoinColumn(name = "idMoto", nullable = false, unique = true)
-    private Moto moto;
+    private Motorcycle moto;
 
-    // 1:N con LineaVenta. Las líneas se guardan y se borran junto con la venta.
+    // 1:N con SaleLine. Las líneas se guardan y se borran junto con la venta.
     @OneToMany(mappedBy = "venta", cascade = CascadeType.ALL, orphanRemoval = true)
-    private List<LineaVenta> lineas = new ArrayList<>();
+    private List<SaleLine> lineas = new ArrayList<>();
 
-    public Venta() {
+    public Sale() {
     }
 
-    public Venta(LocalDate fecha, double precioFinal, FormaPago formaPago, Cliente cliente, Moto moto) {
+    public Sale(LocalDate fecha, double precioFinal, FormaPago formaPago, Customer cliente, Motorcycle moto) {
         this.fecha = fecha;
         this.precioFinal = precioFinal;
         this.formaPago = formaPago;
@@ -61,7 +61,7 @@ public class Venta {
     /*
       Añade una línea (accesorio) a la venta y enlaza la línea con la venta.
      */
-    public void addLinea(LineaVenta linea) {
+    public void addLinea(SaleLine linea) {
         lineas.add(linea);
         linea.setVenta(this);
     }
@@ -71,7 +71,7 @@ public class Venta {
      */
     public double getTotalAccesorios() {
         double total = 0;
-        for (LineaVenta l : lineas) {
+        for (SaleLine l : lineas) {
             total += l.getSubtotal();
         }
         return total;
@@ -116,33 +116,33 @@ public class Venta {
         this.formaPago = formaPago;
     }
 
-    public Cliente getCliente() {
+    public Customer getCliente() {
         return cliente;
     }
 
-    public void setCliente(Cliente cliente) {
+    public void setCliente(Customer cliente) {
         this.cliente = cliente;
     }
 
-    public Moto getMoto() {
+    public Motorcycle getMoto() {
         return moto;
     }
 
-    public void setMoto(Moto moto) {
+    public void setMoto(Motorcycle moto) {
         this.moto = moto;
     }
 
-    public List<LineaVenta> getLineas() {
+    public List<SaleLine> getLineas() {
         return lineas;
     }
 
-    public void setLineas(List<LineaVenta> lineas) {
+    public void setLineas(List<SaleLine> lineas) {
         this.lineas = lineas;
     }
 
     @Override
     public String toString() {
-        return "Venta{id=" + id + ", fecha=" + fecha
+        return "Sale{id=" + id + ", fecha=" + fecha
                 + ", cliente=" + (cliente != null ? cliente.getNombre() + " " + cliente.getApellidos() : "null")
                 + ", moto=" + (moto != null ? moto.getBastidor() : "null")
                 + ", precioFinal=" + precioFinal + ", formaPago=" + formaPago + "}";

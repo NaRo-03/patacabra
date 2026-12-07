@@ -6,11 +6,11 @@ import java.util.ArrayList;
 import java.util.List;
 
 /*
-  Cliente del concesionario (tabla TClientes).
+  Customer del concesionario (tabla TClientes).
  */
 @Entity
 @Table(name = "TClientes")
-public class Cliente {
+public class Customer {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -35,15 +35,15 @@ public class Cliente {
     @Column(name = "Direccion", length = 150)
     private String direccion;
 
-    // 1:N con Venta. La clave ajena idCliente está en TVentas.
+    // 1:N con Sale. La clave ajena idCliente está en TVentas.
     @OneToMany(mappedBy = "cliente")
-    private List<Venta> compras = new ArrayList<>();
+    private List<Sale> compras = new ArrayList<>();
 
-    public Cliente() {
+    public Customer() {
     }
 
-    public Cliente(String dni, String nombre, String apellidos,
-                   String email, String telefono, String direccion) {
+    public Customer(String dni, String nombre, String apellidos,
+                    String email, String telefono, String direccion) {
         this.dni = dni;
         this.nombre = nombre;
         this.apellidos = apellidos;
@@ -55,7 +55,7 @@ public class Cliente {
     /*
       Añade una compra al cliente y enlaza la venta con el cliente.
      */
-    public void addCompra(Venta venta) {
+    public void addCompra(Sale venta) {
         compras.add(venta);
         venta.setCliente(this);
     }
@@ -116,17 +116,17 @@ public class Cliente {
         this.direccion = direccion;
     }
 
-    public List<Venta> getCompras() {
+    public List<Sale> getCompras() {
         return compras;
     }
 
-    public void setCompras(List<Venta> compras) {
+    public void setCompras(List<Sale> compras) {
         this.compras = compras;
     }
 
     @Override
     public String toString() {
-        return "Cliente{id=" + id + ", dni='" + dni + "', nombre='" + nombre + "', apellidos='" + apellidos
+        return "Customer{id=" + id + ", dni='" + dni + "', nombre='" + nombre + "', apellidos='" + apellidos
                 + "', email='" + email + "', telefono='" + telefono + "', direccion='" + direccion + "'}";
     }
 }

@@ -4,11 +4,11 @@ import jakarta.persistence.*;
 
 /*
   Línea de venta: un accesorio incluido en una venta (tabla TLineasVenta).
-  Resuelve la relación N:M entre Venta y Accesorio.
+  Resuelve la relación N:M entre Sale y Accessory.
  */
 @Entity
 @Table(name = "TLineasVenta")
-public class LineaVenta {
+public class SaleLine {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,20 +21,20 @@ public class LineaVenta {
     @Column(name = "PrecioUnitario", nullable = false)
     private double precioUnitario;
 
-    // N:1 con Venta -> columna idVenta (NOT NULL)
+    // N:1 con Sale -> columna idVenta (NOT NULL)
     @ManyToOne(optional = false)
     @JoinColumn(name = "idVenta", nullable = false)
-    private Venta venta;
+    private Sale venta;
 
-    // N:1 con Accesorio -> columna idAccesorio (NOT NULL)
+    // N:1 con Accessory -> columna idAccesorio (NOT NULL)
     @ManyToOne(optional = false)
     @JoinColumn(name = "idAccesorio", nullable = false)
-    private Accesorio accesorio;
+    private Accessory accesorio;
 
-    public LineaVenta() {
+    public SaleLine() {
     }
 
-    public LineaVenta(int cantidad, double precioUnitario, Accesorio accesorio) {
+    public SaleLine(int cantidad, double precioUnitario, Accessory accesorio) {
         this.cantidad = cantidad;
         this.precioUnitario = precioUnitario;
         this.accesorio = accesorio;
@@ -71,25 +71,25 @@ public class LineaVenta {
         this.precioUnitario = precioUnitario;
     }
 
-    public Venta getVenta() {
+    public Sale getVenta() {
         return venta;
     }
 
-    public void setVenta(Venta venta) {
+    public void setVenta(Sale venta) {
         this.venta = venta;
     }
 
-    public Accesorio getAccesorio() {
+    public Accessory getAccesorio() {
         return accesorio;
     }
 
-    public void setAccesorio(Accesorio accesorio) {
+    public void setAccesorio(Accessory accesorio) {
         this.accesorio = accesorio;
     }
 
     @Override
     public String toString() {
-        return "LineaVenta{id=" + id + ", accesorio=" + (accesorio != null ? accesorio.getNombre() : "null")
+        return "SaleLine{id=" + id + ", accesorio=" + (accesorio != null ? accesorio.getNombre() : "null")
                 + ", cantidad=" + cantidad + ", precioUnitario=" + precioUnitario + "}";
     }
 }

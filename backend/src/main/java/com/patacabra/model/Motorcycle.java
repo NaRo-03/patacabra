@@ -7,7 +7,7 @@ import jakarta.persistence.*;
  */
 @Entity
 @Table(name = "TMotos")
-public class Moto {
+public class Motorcycle {
 
     public enum TipoMoto {
         NAKED, TRAIL, SCOOTER, DEPORTIVA, CUSTOM, OTRO
@@ -57,16 +57,16 @@ public class Moto {
     @Column(name = "Disponible", nullable = false)
     private boolean disponible;
 
-    // 1:1 con Venta. La clave ajena idMoto está en TVentas, por eso aquí va mappedBy.
+    // 1:1 con Sale. La clave ajena idMoto está en TVentas, por eso aquí va mappedBy.
     @OneToOne(mappedBy = "moto")
-    private Venta venta; // null si la moto sigue en stock
+    private Sale venta; // null si la moto sigue en stock
 
-    public Moto() {
+    public Motorcycle() {
         this.disponible = true;
     }
 
-    public Moto(String bastidor, String marca, String modelo, int cilindrada, TipoMoto tipo,
-                String color, int anio, int km, Estado estado, double precio, boolean disponible) {
+    public Motorcycle(String bastidor, String marca, String modelo, int cilindrada, TipoMoto tipo,
+                      String color, int anio, int km, Estado estado, double precio, boolean disponible) {
         this.bastidor = bastidor;
         this.marca = marca;
         this.modelo = modelo;
@@ -176,17 +176,17 @@ public class Moto {
         this.disponible = disponible;
     }
 
-    public Venta getVenta() {
+    public Sale getVenta() {
         return venta;
     }
 
-    public void setVenta(Venta venta) {
+    public void setVenta(Sale venta) {
         this.venta = venta;
     }
 
     @Override
     public String toString() {
-        return "Moto{id=" + id + ", bastidor='" + bastidor + "', marca='" + marca + "', model='" + modelo
+        return "Motorcycle{id=" + id + ", bastidor='" + bastidor + "', marca='" + marca + "', model='" + modelo
                 + "', cilindrada=" + cilindrada + ", tipo=" + tipo + ", color='" + color + "', anio=" + anio
                 + ", km=" + km + ", estado=" + estado + ", precio=" + precio + ", disponible=" + disponible + "}";
     }
