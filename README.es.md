@@ -2,6 +2,7 @@
 
 Sistema de gestión para un concesionario y taller de motos.
 
+[![CI](https://github.com/NaRo-03/patacabra/actions/workflows/ci.yml/badge.svg)](https://github.com/NaRo-03/patacabra/actions/workflows/ci.yml)
 ![Java](https://img.shields.io/badge/Java-25-orange)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-4.1-brightgreen)
 ![PostgreSQL](https://img.shields.io/badge/PostgreSQL-18-blue)
