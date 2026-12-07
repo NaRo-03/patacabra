@@ -1,6 +1,6 @@
-package com.motocenter.motocenter.data;
+package com.patacabra.patacabra.data;
 
-import com.motocenter.motocenter.modelo.Accesorio;
+import com.patacabra.patacabra.modelo.Accesorio;
 import org.springframework.data.repository.CrudRepository;
 
 public interface AccesorioRepository extends CrudRepository<Accesorio, Integer> {
