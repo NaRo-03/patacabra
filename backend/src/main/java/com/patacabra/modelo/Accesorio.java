@@ -1,4 +1,4 @@
-package com.motocenter.motocenter.modelo;
+package com.patacabra.modelo;
 
 import jakarta.persistence.*;
 

@@ -8,11 +8,11 @@
         <version>4.1.2</version>
         <relativePath/> <!-- lookup parent from repository -->
     </parent>
-    <groupId>com.MotoCenter</groupId>
-    <artifactId>MotoCenter</artifactId>
+    <groupId>com.patacabra</groupId>
+    <artifactId>patacabra</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>MotoCenter</name>
-    <description>MotoCenter</description>
+    <name>patacabra</name>
+    <description>Dealership and workshop management system for motorcycles</description>
     <url/>
     <licenses>
         <license/>
