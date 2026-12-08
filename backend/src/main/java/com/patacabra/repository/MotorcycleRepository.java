@@ -1,8 +1,8 @@
 package com.patacabra.repository;
 
 import com.patacabra.model.Motorcycle;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface MotorcycleRepository extends CrudRepository<Motorcycle, Integer> {
+public interface MotorcycleRepository extends JpaRepository<Motorcycle, Long> {
 
 }

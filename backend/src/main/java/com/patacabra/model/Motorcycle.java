@@ -2,6 +2,8 @@ package com.patacabra.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 /*
   A motorcycle unit in the dealership.
  */
@@ -19,7 +21,7 @@ public class Motorcycle {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(nullable = false, unique = true, length = 17)
     private String vin;
@@ -47,8 +49,8 @@ public class Motorcycle {
     @Column(nullable = false, length = 15)
     private Condition condition;
 
-    @Column(nullable = false)
-    private double price;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;
 
     @Column(nullable = false)
     private boolean available;
@@ -62,7 +64,7 @@ public class Motorcycle {
     }
 
     public Motorcycle(String vin, String brand, String model, int displacement, MotorcycleType type,
-                      String color, int manufactureYear, int mileage, Condition condition, double price,
+                      String color, int manufactureYear, int mileage, Condition condition, BigDecimal price,
                       boolean available) {
         this.vin = vin;
         this.brand = brand;
@@ -77,11 +79,11 @@ public class Motorcycle {
         this.available = available;
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -157,11 +159,11 @@ public class Motorcycle {
         this.condition = condition;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 

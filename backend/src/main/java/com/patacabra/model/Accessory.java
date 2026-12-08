@@ -2,6 +2,7 @@ package com.patacabra.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -14,7 +15,7 @@ public class Accessory {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(nullable = false, length = 100)
     private String name;
@@ -22,8 +23,8 @@ public class Accessory {
     @Column(length = 50)
     private String category;
 
-    @Column(nullable = false)
-    private double price;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal price;
 
     @Column(nullable = false)
     private int stock;
@@ -35,7 +36,7 @@ public class Accessory {
     public Accessory() {
     }
 
-    public Accessory(String name, String category, double price, int stock) {
+    public Accessory(String name, String category, BigDecimal price, int stock) {
         this.name = name;
         this.category = category;
         this.price = price;
@@ -50,11 +51,11 @@ public class Accessory {
         line.setAccessory(this);
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -74,11 +75,11 @@ public class Accessory {
         this.category = category;
     }
 
-    public double getPrice() {
+    public BigDecimal getPrice() {
         return price;
     }
 
-    public void setPrice(double price) {
+    public void setPrice(BigDecimal price) {
         this.price = price;
     }
 
