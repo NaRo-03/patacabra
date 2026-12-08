@@ -1,4 +1,5 @@
 package com.patacabra.model;
 
-public class PaymentMethod {
+public enum PaymentMethod {
+    CASH, FINANCING, CARD
 }
