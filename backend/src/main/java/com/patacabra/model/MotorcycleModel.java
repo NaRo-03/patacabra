@@ -1,7 +1,7 @@
 package com.patacabra.model;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 /*
@@ -16,12 +16,15 @@ public class MotorcycleModel {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank @Size(max = 50)
     @Column(nullable = false, length = 50)
     private String brand;
 
+    @NotBlank @Size(max = 50)
     @Column(nullable = false, length = 50)
     private String name;
 
+    @Positive
     @Column(nullable = false)
     private int displacement;
 
@@ -29,6 +32,7 @@ public class MotorcycleModel {
     @Column(length = 20)
     private MotorcycleType type;
 
+    @Positive
     @Column(precision = 10, scale = 2)
     private BigDecimal recommendedPrice;
 

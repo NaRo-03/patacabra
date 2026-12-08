@@ -1,10 +1,11 @@
 package com.patacabra.model;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.util.ArrayList;
 import java.util.List;
+
 
 /*
   An accessory for sale: helmets, gloves, luggage...
@@ -17,15 +18,19 @@ public class Accessory {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank @Size(max = 100)
     @Column(nullable = false, length = 100)
     private String name;
 
+    @Size(max = 50)
     @Column(length = 50)
     private String category;
 
+    @NotNull @Positive
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
+    @PositiveOrZero
     @Column(nullable = false)
     private int stock;
 

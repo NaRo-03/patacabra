@@ -1,7 +1,7 @@
 package com.patacabra.model;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 /*
@@ -16,31 +16,41 @@ public class Motorcycle {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank @Pattern(regexp = "[A-HJ-NPR-Z0-9]{17}", message = "VIN must be 17 characters, without I, O and Q")
     @Column(nullable = false, unique = true, length = 17)
     private String vin;
 
     // N:1 with MotorcycleModel (NOT NULL). Unidirectional: the catalog does not list its units.
+    @NotNull
     @ManyToOne(optional = false)
     @JoinColumn(name = "model_id", nullable = false)
     private MotorcycleModel model;
 
+    @Size(max = 30)
     @Column(length = 30)
     private String color;
 
+    @Min(1900)
     private int manufactureYear;
 
+    @PositiveOrZero
     private int mileage;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 15)
     private Condition condition;
 
     // Asking price for this unit (may differ from the model's recommended price)
+
+    @NotNull @Positive
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal price;
 
-    @Column(nullable = false)
-    private boolean available;
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    @Column(nullable = false, length = 15)
+    private MotorcycleStatus status = MotorcycleStatus.IN_STOCK;
 
     // N:1 with Customer (optional): empty while the motorcycle is for sale
     @ManyToOne
@@ -52,11 +62,10 @@ public class Motorcycle {
     private Sale sale; // null while the motorcycle is still in stock
 
     public Motorcycle() {
-        this.available = true;
     }
 
     public Motorcycle(String vin, MotorcycleModel model, String color, int manufactureYear, int mileage,
-                      Condition condition, BigDecimal price, boolean available) {
+                      Condition condition, BigDecimal price) {
         this.vin = vin;
         this.model = model;
         this.color = color;
@@ -64,7 +73,6 @@ public class Motorcycle {
         this.mileage = mileage;
         this.condition = condition;
         this.price = price;
-        this.available = available;
     }
 
     public Long getId() {
@@ -131,12 +139,12 @@ public class Motorcycle {
         this.price = price;
     }
 
-    public boolean isAvailable() {
-        return available;
+    public MotorcycleStatus getStatus() {
+        return status;
     }
 
-    public void setAvailable(boolean available) {
-        this.available = available;
+    public void setStatus(MotorcycleStatus status) {
+        this.status = status;
     }
 
     public Customer getOwner() {
@@ -160,7 +168,7 @@ public class Motorcycle {
         return "Motorcycle{id=" + id + ", vin='" + vin + "'"
                 + ", model=" + (model != null ? model.getBrand() + " " + model.getName() : "null")
                 + ", color='" + color + "', manufactureYear=" + manufactureYear + ", mileage=" + mileage
-                + ", condition=" + condition + ", price=" + price + ", available=" + available
+                + ", condition=" + condition + ", price=" + price + ", status=" + status
                 + ", owner=" + (owner != null ? owner.getDni() : "null") + "}";
     }
 }
