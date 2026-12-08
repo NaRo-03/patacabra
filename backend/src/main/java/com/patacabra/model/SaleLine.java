@@ -2,6 +2,8 @@ package com.patacabra.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
+
 /*
   A sale line: one accessory included in a sale.
   Resolves the N:M relationship between Sale and Accessory.
@@ -12,13 +14,13 @@ public class SaleLine {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(nullable = false)
     private int quantity;
 
-    @Column(nullable = false)
-    private double unitPrice;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal unitPrice;
 
     // N:1 with Sale (NOT NULL)
     @ManyToOne(optional = false)
@@ -33,7 +35,7 @@ public class SaleLine {
     public SaleLine() {
     }
 
-    public SaleLine(int quantity, double unitPrice, Accessory accessory) {
+    public SaleLine(int quantity, BigDecimal unitPrice, Accessory accessory) {
         this.quantity = quantity;
         this.unitPrice = unitPrice;
         this.accessory = accessory;
@@ -42,15 +44,15 @@ public class SaleLine {
     /*
       Line amount: quantity x unit price.
      */
-    public double getSubtotal() {
-        return quantity * unitPrice;
+    public BigDecimal getSubtotal() {
+        return unitPrice.multiply(BigDecimal.valueOf(quantity));
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -62,11 +64,11 @@ public class SaleLine {
         this.quantity = quantity;
     }
 
-    public double getUnitPrice() {
+    public BigDecimal getUnitPrice() {
         return unitPrice;
     }
 
-    public void setUnitPrice(double unitPrice) {
+    public void setUnitPrice(BigDecimal unitPrice) {
         this.unitPrice = unitPrice;
     }
 

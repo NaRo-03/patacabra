@@ -2,6 +2,7 @@ package com.patacabra.model;
 
 import jakarta.persistence.*;
 
+import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,13 +20,13 @@ public class Sale {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private int id;
+    private Long id;
 
     @Column(nullable = false)
     private LocalDate saleDate;
 
-    @Column(nullable = false)
-    private double finalPrice;
+    @Column(nullable = false, precision = 10, scale = 2)
+    private BigDecimal finalPrice;
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 15)
@@ -48,7 +49,7 @@ public class Sale {
     public Sale() {
     }
 
-    public Sale(LocalDate saleDate, double finalPrice, PaymentMethod paymentMethod, Customer customer,
+    public Sale(LocalDate saleDate, BigDecimal finalPrice, PaymentMethod paymentMethod, Customer customer,
                 Motorcycle motorcycle) {
         this.saleDate = saleDate;
         this.finalPrice = finalPrice;
@@ -68,10 +69,10 @@ public class Sale {
     /*
       Sum of the accessory lines.
      */
-    public double getAccessoriesTotal() {
-        double total = 0;
+    public BigDecimal getAccessoriesTotal() {
+        BigDecimal total = BigDecimal.ZERO;
         for (SaleLine line : lines) {
-            total += line.getSubtotal();
+            total = total.add(line.getSubtotal());
         }
         return total;
     }
@@ -79,15 +80,15 @@ public class Sale {
     /*
       Sale total: motorcycle final price + accessories.
      */
-    public double getTotal() {
-        return finalPrice + getAccessoriesTotal();
+    public BigDecimal getTotal() {
+        return finalPrice.add(getAccessoriesTotal());
     }
 
-    public int getId() {
+    public Long getId() {
         return id;
     }
 
-    public void setId(int id) {
+    public void setId(Long id) {
         this.id = id;
     }
 
@@ -99,11 +100,11 @@ public class Sale {
         this.saleDate = saleDate;
     }
 
-    public double getFinalPrice() {
+    public BigDecimal getFinalPrice() {
         return finalPrice;
     }
 
-    public void setFinalPrice(double finalPrice) {
+    public void setFinalPrice(BigDecimal finalPrice) {
         this.finalPrice = finalPrice;
     }
 
