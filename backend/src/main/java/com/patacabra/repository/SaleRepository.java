@@ -1,8 +1,8 @@
 package com.patacabra.repository;
 
 import com.patacabra.model.Sale;
-import org.springframework.data.repository.CrudRepository;
+import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface SaleRepository extends CrudRepository<Sale, Integer> {
+public interface SaleRepository extends JpaRepository<Sale, Long> {
 
 }
