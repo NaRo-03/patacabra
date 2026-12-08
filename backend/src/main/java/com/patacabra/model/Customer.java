@@ -1,5 +1,6 @@
 package com.patacabra.model;
 
+import com.patacabra.validation.ValidDni;
 import jakarta.persistence.*;
 import jakarta.validation.constraints.*;
 import java.util.ArrayList;
@@ -16,7 +17,7 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
+    @NotBlank @ValidDni
     @Column(nullable = false, unique = true, length = 9)
     private String dni;
 
