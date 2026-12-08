@@ -1,7 +1,7 @@
 package com.patacabra.model;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 
 /*
@@ -16,18 +16,22 @@ public class SaleLine {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Positive
     @Column(nullable = false)
     private int quantity;
 
+    @NotNull @PositiveOrZero
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal unitPrice;
 
     // N:1 with Sale (NOT NULL)
+    @NotNull
     @ManyToOne(optional = false)
     @JoinColumn(name = "sale_id", nullable = false)
     private Sale sale;
 
     // N:1 with Accessory (NOT NULL)
+    @NotNull
     @ManyToOne(optional = false)
     @JoinColumn(name = "accessory_id", nullable = false)
     private Accessory accessory;

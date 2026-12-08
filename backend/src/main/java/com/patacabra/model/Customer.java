@@ -1,7 +1,7 @@
 package com.patacabra.model;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.*;
 import java.util.ArrayList;
 import java.util.List;
 
@@ -16,21 +16,27 @@ public class Customer {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotBlank
     @Column(nullable = false, unique = true, length = 9)
     private String dni;
 
+    @NotBlank @Size(max = 50)
     @Column(nullable = false, length = 50)
     private String firstName;
 
+    @Size(max = 100)
     @Column(length = 100)
     private String lastName;
 
+    @Email @Size(max = 100)
     @Column(length = 100)
     private String email;
 
+    @Size(max = 15)
     @Column(length = 15)
     private String phone;
 
+    @Size(max = 150)
     @Column(length = 150)
     private String address;
 

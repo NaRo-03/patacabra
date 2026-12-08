@@ -1,7 +1,7 @@
 package com.patacabra.model;
 
 import jakarta.persistence.*;
-
+import jakarta.validation.constraints.*;
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -18,22 +18,28 @@ public class Sale {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @NotNull @PastOrPresent
     @Column(nullable = false)
     private LocalDate saleDate;
 
+    @NotNull @PositiveOrZero
     @Column(nullable = false, precision = 10, scale = 2)
     private BigDecimal finalPrice;
 
+    @NotNull
     @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 15)
     private PaymentMethod paymentMethod;
 
     // N:1 with Customer (NOT NULL)
+    @NotNull
     @ManyToOne(optional = false)
     @JoinColumn(name = "customer_id", nullable = false)
     private Customer customer;
 
     // 1:1 with Motorcycle (NOT NULL and UNIQUE: a motorcycle can only be sold once)
+
+    @NotNull
     @OneToOne(optional = false)
     @JoinColumn(name = "motorcycle_id", nullable = false, unique = true)
     private Motorcycle motorcycle;
