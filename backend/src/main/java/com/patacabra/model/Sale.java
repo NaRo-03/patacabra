@@ -14,10 +14,6 @@ import java.util.List;
 @Table(name = "sales")
 public class Sale {
 
-    public enum PaymentMethod {
-        CASH, FINANCING, CARD
-    }
-
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
