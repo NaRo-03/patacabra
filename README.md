@@ -21,10 +21,11 @@ The project started as a simple data access assignment during the second year of
 
 ### Available
 
-- Data model for the dealership: motorcycles, customers, sales, accessories and sale lines
-- Persistence with Spring Data JPA on PostgreSQL
+- Data model for the dealership: motorcycle catalog and units, customers, sales and accessories
+- Persistence with Spring Data JPA on PostgreSQL, with the schema versioned through Flyway migrations
+- Validation with Bean Validation, including a custom check for the Spanish DNI control letter
 - Local database with Docker Compose, configured through environment variables
-- Tests isolated from the local database (in-memory H2)
+- Continuous integration with GitHub Actions: build and tests on every pull request
 
 ### Planned
 
@@ -104,7 +105,7 @@ See the [data model](docs/data-model.md) for the database schema and business ru
 ## Roadmap
 
 - [x] **v0.1** Project setup: Git workflow, PostgreSQL with Docker
-- [ ] **v0.2** Data model: refactor, migrations with Flyway, CI
+- [x] **v0.2** Data model: refactor, migrations with Flyway, CI
 - [ ] **v0.3** Dealership REST API
 - [ ] **v0.4** Workshop: repair orders and spare parts
 - [ ] **v0.5** Queries and reports
