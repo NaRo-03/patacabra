@@ -25,10 +25,11 @@ publicadas.
 
 ### Disponibles
 
-- Modelo de datos del concesionario: motos, clientes, ventas, accesorios y líneas de venta
-- Persistencia con Spring Data JPA sobre PostgreSQL
+- Modelo de datos del concesionario: catálogo y unidades de motos, clientes, ventas y accesorios
+- Persistencia con Spring Data JPA sobre PostgreSQL, con el esquema versionado mediante migraciones de Flyway
+- Validación con Bean Validation, incluida una comprobación propia de la letra del DNI
 - Base de datos local con Docker Compose, configurada mediante variables de entorno
-- Tests independientes de la base de datos local (H2 en memoria)
+- Integración continua con GitHub Actions: compilación y tests en cada pull request
 
 ### Previstas
 
@@ -109,5 +110,19 @@ Consulta el [modelo de datos](docs/data-model.md) para ver el esquema de la base
 ## Hoja de ruta
 
 - [x] **v0.1** Configuración del proyecto: flujo de trabajo con Git, PostgreSQL con Docker
-- [ ] **v0.2** Modelo de datos: refactorización, migraciones con Flyway, CI
-- [ ] **v0.3** API
+- [x] **v0.2** Modelo de datos: refactorización, migraciones con Flyway, CI
+- [ ] **v0.3** API REST del concesionario
+- [ ] **v0.4** Taller: órdenes de reparación y recambios
+- [ ] **v0.5** Consultas e informes
+- [ ] **v0.6** Autenticación y roles
+- [ ] **v1.0** Frontend con Angular
+
+## Autor
+
+**Jose Ignacio Robles Botella** · [LinkedIn](https://www.linkedin.com/in/nacho-robles/)
+
+Proyecto personal desarrollado durante el segundo curso de Desarrollo de Aplicaciones Multiplataforma (DAM).
+
+## Licencia
+
+MIT. Consulta el archivo [LICENSE](LICENSE).
