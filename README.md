@@ -13,7 +13,7 @@ Dealership and workshop management system for motorcycles.
 ## About
 
 Patacabra is a management system for a motorcycle dealership with its own repair workshop.
-It is planned to cover all the day-to-day activities of the business: the motorcycle catalog and stock, customers records, sales with accessories, and repair orders.
+It is planned to cover all the day-to-day activities of the business: the motorcycle catalog and stock, customer records, sales with accessories, and repair orders.
 
 The project started as a simple data access assignment during the second year of DAM. Now I am expanding and turning it into a complete functional application following the practices of a real development team with issues, pull requests, code review, automated tests and versioned releases.
 
@@ -73,6 +73,21 @@ cd backend
 ```
 
 Tests use an in-memory H2 database, so Docker is not needed to run them.
+
+### Database migrations
+
+The database schema is managed with [Flyway](https://flywaydb.org/). Migrations live in
+`backend/src/main/resources/db/migration` and run automatically when the application starts.
+
+- Every schema change goes in a new file: `V<number>__<description>.sql`
+- A migration that has already been applied must never be edited
+
+To reset your local database and run all migrations from scratch:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
 
 ## Project structure
 
