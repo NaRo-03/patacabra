@@ -78,6 +78,22 @@ cd backend
 
 Los tests usan una base de datos H2 en memoria, así que no hace falta Docker para ejecutarlos.
 
+### Migraciones de base de datos
+
+El esquema de la base de datos se gestiona con [Flyway](https://flywaydb.org/). Las migraciones
+están en `backend/src/main/resources/db/migration` y se ejecutan automáticamente al arrancar
+la aplicación.
+
+- Cada cambio en el esquema va en un archivo nuevo: `V<número>__<descripción>.sql`
+- Una migración que ya se ha aplicado no se modifica nunca
+
+Para reiniciar la base de datos local y ejecutar todas las migraciones desde cero:
+
+```bash
+docker compose down -v
+docker compose up -d
+```
+
 ## Estructura del proyecto
 
 ```
