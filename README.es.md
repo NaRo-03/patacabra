@@ -99,9 +99,12 @@ docker compose up -d
 ```
 patacabra/
 ├── backend/             Aplicación Spring Boot
+├── docs/                Modelo de datos y decisiones de diseño
 ├── docker-compose.yml   PostgreSQL en local
 └── .env.example         Plantilla de variables de entorno
 ```
+
+Consulta el [modelo de datos](docs/data-model.md) para ver el esquema de la base de datos y las reglas de negocio.
 
 ## Hoja de ruta
 
