@@ -5,7 +5,7 @@ import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface MotorcycleModelRepository extends JpaRepository<MotorcycleModel, Long> {
 
-    boolean existsMotorcycleModelByBrandAndName(String brand, String name);
+    boolean existsByBrandAndName(String brand, String name);
 
-    boolean existsMotorcycleModelByBrandAndNameAndIdNot(String brand, String name, Long id);
+    boolean existsByBrandAndNameAndIdNot(String brand, String name, Long id);
 }
