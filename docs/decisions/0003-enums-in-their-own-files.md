@@ -1,6 +1,6 @@
 # 0003 — Enums in their own files
 
-Date: 2026-12-08
+Date: 08-12-2026
 
 ## Context
 Enums were declared inside the entity that used them (`Motorcycle.MotorcycleType`, `Sale.PaymentMethod`). After splitting `MotorcycleModel` from `Motorcycle`, the type moved to another entity, and having some enums nested and others not made the rule unclear.
