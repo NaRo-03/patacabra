@@ -1,6 +1,6 @@
 # 0005 — Problem Details for error responses
 
-Date: 14-12-2026
+Date: 2026-12-14
 
 ## Context
 Without a common format, each kind of error looks different: Spring returns an HTML

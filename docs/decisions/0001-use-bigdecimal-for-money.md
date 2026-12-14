@@ -1,6 +1,6 @@
 # 0001 — Use BigDecimal for money
 
-Date: 08-12-2026
+Date: 2026-12-08
 
 ## Context
 Prices and amounts were stored as `double`. Binary floating point cannot represent most decimal

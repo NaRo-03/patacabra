@@ -1,6 +1,6 @@
 # 0004 — DTOs instead of entities in the API
 
-Date: 14-12-2026
+Date: 2026-12-14
 
 ## Context
 The REST API needs to receive and return data. Using the JPA entities directly would cause

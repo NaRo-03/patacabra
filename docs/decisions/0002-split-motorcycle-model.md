@@ -1,6 +1,6 @@
 # 0002 — Split Motorcycle into MotorcycleModel and Motorcycle
 
-Date: 08-12-2026
+Date: 2026-12-08
 
 ## Context
 Each `Motorcycle` stored its brand, model name, displacement and type. These values depend on the model, not on the physical unit, so they were repeated for every unit of the same model. A typo in one unit, such as "Yamha", would hide it from a filter by brand, and the workshop will also need a shared catalog for customers' motorcycles bought elsewhere.
