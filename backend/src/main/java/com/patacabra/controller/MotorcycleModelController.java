@@ -4,6 +4,7 @@ import com.patacabra.dto.MotorcycleModelRequest;
 import com.patacabra.dto.MotorcycleModelResponse;
 import com.patacabra.service.MotorcycleModelService;
 import jakarta.validation.Valid;
+import org.springdoc.core.annotations.ParameterObject;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
 import org.springframework.http.HttpStatus;
@@ -20,7 +21,7 @@ public class MotorcycleModelController {
     }
 
     @GetMapping
-    public Page<MotorcycleModelResponse> findAll(Pageable pageable) {
+    public Page<MotorcycleModelResponse> findAll(@ParameterObject Pageable pageable) {
         return service.findAll(pageable);
     }
 
