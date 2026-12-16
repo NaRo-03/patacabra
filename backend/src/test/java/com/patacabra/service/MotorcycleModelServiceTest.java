@@ -23,7 +23,7 @@ import static org.mockito.Mockito.*;
 
 
 @ExtendWith(MockitoExtension.class)
-public class MotorcycleModelServiceTest {
+class MotorcycleModelServiceTest {
 
     @Mock // Mock the repository to isolate the service layer for testing
     private MotorcycleModelRepository modelRepository;
@@ -34,10 +34,12 @@ public class MotorcycleModelServiceTest {
     @Mock
     private MotorcycleModelService service;
 
-    @BeforeEach // Initialize the service with mocked dependencies every time before each test
+    @BeforeEach
+        // Initialize the service with mocked dependencies every time before each test
     void setUp() {
         service = new MotorcycleModelService(modelRepository, motorcycleRepository, new MotorcycleModelMapper());
     }
+
     // Aux methods to create test data
     private MotorcycleModelRequest request() {
         return new MotorcycleModelRequest("Yamaha", "MT-07", 689, MotorcycleType.NAKED, new BigDecimal("7999.00"));
@@ -56,6 +58,7 @@ public class MotorcycleModelServiceTest {
 
         assertThrows(ResourceNotFoundException.class, () -> service.findById(99L));
     }
+
     @Test
     void findByIdReturnsModelWhenItExists() {
         when(modelRepository.findById(1L)).thenReturn(Optional.of(model(1L)));
@@ -96,6 +99,7 @@ public class MotorcycleModelServiceTest {
         assertThrows(ResourceNotFoundException.class, () -> service.update(99L, request()));
         verify(modelRepository, never()).save(any());
     }
+
     @Test
     void updateThrowsConflictWhenAnotherModelHasSameName() {
         when(modelRepository.findById(1L)).thenReturn(Optional.of(model(1L)));
@@ -104,6 +108,7 @@ public class MotorcycleModelServiceTest {
         assertThrows(ConflictException.class, () -> service.update(1L, request()));
         verify(modelRepository, never()).save(any());
     }
+
     @Test
     void updateModifiesModelWhenNameIsAvailable() {
         MotorcycleModel model = model(1L);
@@ -128,6 +133,7 @@ public class MotorcycleModelServiceTest {
         assertThrows(ConflictException.class, () -> service.delete(1L));
         verify(modelRepository, never()).delete(any());
     }
+
     @Test
     void deleteRemovesModelWhenItHasNoMotorcycles() {
         MotorcycleModel model = model(1L);
